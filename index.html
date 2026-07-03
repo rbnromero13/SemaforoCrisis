@@ -1,40 +1,438 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TherapyAPP - Inicio</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi acompañamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ec;
+  --surface:#faf9f6;
+  --surface-2:#f0f2ec;
+  --ink:#2d3330;
+  --ink-soft:#5b635e;
+  --ink-faint:#8b938d;
+  --sage:#7a9080;
+  --sage-deep:#5f7566;
+  --sage-tint:#e4ebe3;
+  --sky:#8aa9b8;
+  --sky-tint:#e5edf1;
+  --alarm:#c25b4e;
+  --alarm-tint:#f6e6e2;
+  --line:#dbe0d8;
+  --radius:20px;
+  --shadow:0 2px 4px rgba(45,51,48,.04), 0 8px 24px rgba(45,51,48,.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  min-height:100vh;
+  padding:0 0 40px;
+}
+
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+
+/* ---- header ---- */
+header{
+  padding:34px 0 22px;
+  text-align:center;
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  font-weight:600;
+}
+header h1{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:30px;
+  line-height:1.1;
+  margin-top:6px;
+  color:var(--ink);
+}
+
+/* ---- home cards ---- */
+.menu{display:flex;flex-direction:column;gap:14px}
+.tile{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 22px 20px;
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+  font-family:inherit;
+  color:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.tile:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(45,51,48,.05),0 14px 34px rgba(45,51,48,.09)}
+.tile:active{transform:translateY(0)}
+.tile .glyph{
+  flex-shrink:0;
+  width:46px;height:46px;
+  border-radius:13px;
+  display:grid;place-items:center;
+  font-size:22px;
+}
+.tile h2{font-family:'Fraunces',serif;font-weight:500;font-size:19px;margin-bottom:3px}
+.tile p{font-size:14px;color:var(--ink-soft)}
+.g-sage{background:var(--sage-tint)}
+.g-sky{background:var(--sky-tint)}
+.g-warm{background:#f0eae0}
+
+.home-note{
+  margin-top:26px;
+  text-align:center;
+  font-size:13px;
+  color:var(--ink-faint);
+  line-height:1.6;
+}
+
+/* ---- screen shell ---- */
+.screen{display:none;animation:fade .3s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  background:none;border:none;
+  color:var(--ink-soft);font-family:inherit;font-size:14px;font-weight:500;
+  cursor:pointer;padding:22px 2px 12px;
+}
+.back:hover{color:var(--ink)}
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 22px;
+  box-shadow:var(--shadow);
+}
+.panel + .panel{margin-top:14px}
+
+.step-tag{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;color:var(--sage-deep);margin-bottom:10px;
+}
+.panel h2{
+  font-family:'Fraunces',serif;font-weight:500;font-size:23px;
+  line-height:1.15;margin-bottom:14px;
+}
+.panel h3{
+  font-family:'Fraunces',serif;font-weight:500;font-size:17px;
+  margin:18px 0 8px;color:var(--ink);
+}
+.panel p{color:var(--ink-soft);font-size:15px;margin-bottom:12px}
+.panel p strong{color:var(--ink);font-weight:600}
+.panel .lead{font-size:16px;color:var(--ink)}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+ul.clean li{
+  position:relative;padding-left:26px;font-size:15px;color:var(--ink-soft);
+}
+ul.clean li::before{
+  content:"";position:absolute;left:4px;top:9px;
+  width:7px;height:7px;border-radius:50%;background:var(--sage);
+}
+ul.check li::before{
+  content:"✓";width:auto;height:auto;background:none;
+  left:2px;top:0;color:var(--sage-deep);font-weight:700;font-size:15px;
+}
+
+.quote{
+  background:var(--surface-2);
+  border-left:3px solid var(--sage);
+  border-radius:0 12px 12px 0;
+  padding:14px 16px;
+  font-family:'Fraunces',serif;
+  font-size:16px;
+  font-style:italic;
+  color:var(--ink);
+  margin:14px 0;
+  line-height:1.4;
+}
+
+/* buttons */
+.btn{
+  width:100%;padding:16px;font-size:16px;font-weight:600;
+  border:none;border-radius:14px;cursor:pointer;font-family:inherit;
+  margin-top:12px;transition:filter .15s ease, transform .1s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-alarm{background:var(--alarm);color:#fff}
+.btn-safe{background:var(--sage-deep);color:#fff}
+.btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.04)}
+.btn-row{display:flex;flex-direction:column;gap:0}
+
+/* result banners */
+.banner{
+  border-radius:16px;padding:22px;text-align:center;margin-bottom:6px;
+}
+.banner h2{color:inherit;margin-bottom:6px}
+.banner.alarm{background:var(--alarm-tint);color:var(--alarm)}
+.banner.calm{background:var(--sage-tint);color:var(--sage-deep)}
+.banner .big{font-family:'Fraunces',serif;font-size:26px;font-weight:600;line-height:1.1}
+.banner p{color:inherit;opacity:.9;font-size:15px;margin:8px 0 0}
+
+/* wave animation for the "ola" */
+.wave-box{height:60px;margin:16px 0 6px;position:relative;overflow:hidden;border-radius:12px;background:var(--sky-tint)}
+.wave-box svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.wave-box path{fill:none;stroke:var(--sky);stroke-width:2.5;opacity:.7;
+  animation:drift 6s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* breathing dot */
+.breath{display:flex;flex-direction:column;align-items:center;gap:14px;margin:20px 0 6px}
+.breath .dot{
+  width:78px;height:78px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #a9c0b0, var(--sage));
+  animation:breathe 9s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.72);opacity:.65}
+  44%{transform:scale(1);opacity:1}
+  55%{transform:scale(1);opacity:1}
+}
+.breath .label{font-size:14px;color:var(--ink-faint)}
+
+/* timer */
+.timer{
+  text-align:center;margin:6px 0 4px;
+  font-family:'Fraunces',serif;font-size:52px;font-weight:500;
+  color:var(--sage-deep);letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+.timer-sub{text-align:center;color:var(--ink-faint);font-size:14px;margin-bottom:8px}
+
+.divider{height:1px;background:var(--line);margin:20px 0}
+
+.disclaimer{
+  font-size:12.5px;color:var(--ink-faint);text-align:center;
+  margin-top:22px;line-height:1.6;padding:0 6px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
 </head>
-
 <body>
-  <header class="main-header">
-    <div class="header-top">
-      <h1>TherapyAPP</h1>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home" class="screen active">
+    <header>
+      <div class="eyebrow">Acompañamiento</div>
+      <h1>Estoy aquí contigo</h1>
+    </header>
+    <div class="menu">
+      <button class="tile" onclick="go('crisis')">
+        <span class="glyph g-sage">🌊</span>
+        <span>
+          <h2>Me está dando una crisis ahora</h2>
+          <p>Primero comprobamos que estás a salvo. Luego, dejamos pasar la ola.</p>
+        </span>
+      </button>
+      <button class="tile" onclick="go('fantasia')">
+        <span class="glyph g-sky">⏳</span>
+        <span>
+          <h2>Mi media hora de preocupación</h2>
+          <p>El espacio reservado para pensar en el TAC. Ni más, ni menos.</p>
+        </span>
+      </button>
+      <button class="tile" onclick="go('recordar')">
+        <span class="glyph g-warm">🧭</span>
+        <span>
+          <h2>Recordar lo que sé</h2>
+          <p>Las ideas que trabajamos, para tenerlas a mano cuando la cabeza va rápido.</p>
+        </span>
+      </button>
     </div>
-    <h2 class="subtitle-header">Tus herramientas para el camino del cambio</h2>
-  </header>
+  </section>
 
-  <main id="content">
-    <a href="recursos.html" class="btn-link">Recursos</a>
-    <a href="evaluacion.html" class="btn-link">Evaluación</a>
-  </main>
-
-  <script src="script.js"></script>
-
-  <footer class="main-footer">
-    <div class="footer-content">
-      <p><strong>Aviso de Privacidad y Protección de Datos:</strong></p>
-
-      <p>• <b>Datos Locales:</b> Los autoregistros y planes personales se almacenan únicamente en la memoria de tu dispositivo y no son accesibles por terceros.</p>
-
-      <p>• <b>Cuestionarios:</b> Los datos enviados a través de formularios (Google Forms) serán tratados con fines estrictamente clínicos por el equipo terapéutico, garantizando la confidencialidad y el derecho de acceso, rectificación o supresión de los mismos según el RGPD.</p>
-
-      <p>Al utilizar esta herramienta, el usuario acepta este tratamiento de datos para su seguimiento terapéutico.</p>
-
-      <p class="copyright">© 2026 Rubén Romero</p>
+  <!-- ================= CRISIS FLOW ================= -->
+  <section id="crisis" class="screen">
+    <button class="back" onclick="go('home')">← Inicio</button>
+    <div class="panel">
+      <div class="step-tag">Paso 1 · una sola comprobación</div>
+      <h2>¿Se cumple alguna de estas señales?</h2>
+      <p>Míralo una vez, con calma. No hace falta repetirlo.</p>
+      <ul class="clean">
+        <li>No puedo decir una frase entera sin quedarme sin aire</li>
+        <li>Me ahogo incluso caminando por casa</li>
+        <li>Labios o dedos azulados</li>
+        <li>Dolor fuerte y opresivo en el pecho</li>
+        <li>El inhalador no me ayuda nada</li>
+        <li>El pulsioxímetro marca por debajo de 94</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn btn-alarm" onclick="go('urgencias')">Sí, se cumple alguna</button>
+        <button class="btn btn-safe" onclick="go('ola')">No, ninguna se cumple</button>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section id="urgencias" class="screen">
+    <button class="back" onclick="go('crisis')">← Volver a comprobar</button>
+    <div class="banner alarm">
+      <div class="big">Busca atención médica ahora</div>
+      <p>Esto sí necesita a un profesional. Ve a urgencias o llama al 112.</p>
+    </div>
+    <div class="panel">
+      <p class="lead">Esto no es un fallo tuyo. Es justo para lo que hicimos esta lista: para que sepas cuándo hay que actuar de verdad. Hazlo con tranquilidad.</p>
+      <button class="btn btn-ghost" onclick="go('home')">Inicio</button>
+    </div>
+  </section>
+
+  <section id="ola" class="screen">
+    <button class="back" onclick="go('crisis')">← Volver</button>
+    <div class="banner calm">
+      <div class="big">Esto es miedo, no es el nódulo</div>
+      <p>Ya lo hemos comprobado. Estás a salvo. Ahora dejamos pasar la ola.</p>
+    </div>
+
+    <div class="panel">
+      <div class="step-tag">Paso 2 · surfear la ola</div>
+      <h2>La ola sube, y siempre baja</h2>
+      <div class="wave-box" aria-hidden="true">
+        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+          <path d="M0,40 Q25,15 50,40 T100,40 T150,40 T200,40 T250,40 T300,40 T350,40 T400,40"/>
+        </svg>
+      </div>
+      <p>Las sensaciones son muy desagradables, pero no son peligrosas. Si intentas frenar la ola, te revuelca. Si la dejas pasar, se agota sola.</p>
+
+      <h3>A partir de aquí, no compruebes más</h3>
+      <ul class="clean">
+        <li>No más pulsioxímetro</li>
+        <li>No buscar síntomas en el móvil</li>
+        <li>No llamar para que te tranquilicen</li>
+      </ul>
+      <p style="margin-top:6px">Cada comprobación de más le echa leña. Ya hiciste la que tocaba.</p>
+
+      <div class="divider"></div>
+
+      <h3>Acompáñate mientras pasa</h3>
+      <p>No para que se te vaya, sino para estar acompañada mientras se va sola. Pon música, un podcast o un audiolibro que tengas preparado.</p>
+
+      <div class="breath" aria-hidden="true">
+        <div class="dot"></div>
+        <div class="label">Suelta el aire despacio, sin forzar. Deja que el cuerpo respire solo.</div>
+      </div>
+
+      <div class="quote">Preocuparme está bien, es humano. Lo que me hace daño es pelearme con lo que siento.</div>
+
+      <button class="btn btn-safe" onclick="go('home')">Estoy más tranquila</button>
+      <button class="btn btn-ghost" onclick="go('crisis')">Quiero volver a comprobar (una vez)</button>
+    </div>
+  </section>
+
+  <!-- ================= FANTASIA / MEDIA HORA ================= -->
+  <section id="fantasia" class="screen">
+    <button class="back" onclick="go('home')">← Inicio</button>
+    <div class="panel">
+      <div class="step-tag">La media hora reservada</div>
+      <h2>Vamos a ir a buscar el miedo, en su sitio</h2>
+      <p>El resto del día, cuando el nódulo aparezca en tu cabeza, dile: <strong>“esto lo pienso en mi media hora”</strong>, y déjalo para luego. Este es ese rato.</p>
+      <p>Durante estos 30 minutos, tu única tarea es <strong>pensar en lo peor a propósito</strong>. No te tranquilices, no lo combatas. Si vienen ganas de llorar, llora. Métete de lleno.</p>
+
+      <div class="timer" id="fTimer">30:00</div>
+      <div class="timer-sub" id="fSub">Cuando estés lista, empieza</div>
+
+      <button class="btn btn-safe" id="fBtn" onclick="toggleTimer()">Empezar mi media hora</button>
+      <button class="btn btn-ghost" onclick="resetTimer()">Reiniciar</button>
+
+      <div class="divider"></div>
+      <h3>Cuando suene</h3>
+      <p>Paras en seco. Te lavas la cara con agua fría y vuelves a algo que tengas preparado: una llamada, salir, cocinar. El corte es limpio: la media hora se ha acabado.</p>
+      <div class="quote">No hago esto para que se me quite el miedo. Lo hago para dejar de huir de él.</div>
+    </div>
+  </section>
+
+  <!-- ================= RECORDAR ================= -->
+  <section id="recordar" class="screen">
+    <button class="back" onclick="go('home')">← Inicio</button>
+    <div class="panel">
+      <div class="step-tag">Lo que ya sé</div>
+      <h2>Para cuando la cabeza va demasiado rápido</h2>
+
+      <h3>El bucle del control</h3>
+      <p>Cuanto más intento controlar lo que siento en el cuerpo, peor se pone. Ya lo he comprobado muchas veces. Sé cuál es el truco para empeorarlo: esforzarme por controlarlo. Así que hoy elijo <strong>no activar esa palanca</strong>.</p>
+
+      <h3>Fuera de casa afloja</h3>
+      <p>Cuando salgo, quedo o me muevo, los síntomas pesan menos. No porque desaparezcan, sino porque mi mente deja de tener el foco puesto en vigilarlos. Salir rompe el bucle.</p>
+
+      <h3>Buscar que me tranquilicen no me tranquiliza</h3>
+      <p>Cuando voy a un médico o pregunto solo para que me digan que estoy bien, el alivio dura poco y luego necesito más. Antes de buscar esa seguridad, me pregunto: <strong>¿voy por un motivo médico real, o porque necesito calmarme?</strong></p>
+
+      <h3>Los síntomas y el miedo van juntos</h3>
+      <p>Llevamos más de un año viéndolo: cuando sube la ansiedad, suben las crisis. Se acerca el TAC, y por eso el cuerpo reacciona. Esto que noto <strong>es miedo</strong>, y el miedo, como una ola, sube y baja.</p>
+
+      <div class="quote">No necesito estar tranquila del todo para estar a salvo.</div>
+      <button class="btn btn-ghost" onclick="go('home')">Inicio</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ---- timer for la media hora ---- */
+let total=30*60, remaining=total, tick=null, running=false;
+const tEl=()=>document.getElementById('fTimer');
+const sEl=()=>document.getElementById('fSub');
+const bEl=()=>document.getElementById('fBtn');
+
+function render(){
+  const m=String(Math.floor(remaining/60)).padStart(2,'0');
+  const s=String(remaining%60).padStart(2,'0');
+  tEl().textContent=`${m}:${s}`;
+}
+function toggleTimer(){
+  if(running){
+    clearInterval(tick);running=false;
+    bEl().textContent='Continuar';
+    sEl().textContent='En pausa';
+    return;
+  }
+  running=true;
+  bEl().textContent='Pausar';
+  sEl().textContent='Piensa en lo peor, a propósito. No lo combatas.';
+  tick=setInterval(()=>{
+    remaining--;
+    render();
+    if(remaining<=0){
+      clearInterval(tick);running=false;
+      sEl().textContent='Se acabó. Para en seco, agua fría, y vuelve a tu tarea.';
+      bEl().textContent='Empezar de nuevo';
+      remaining=total;
+    }
+  },1000);
+}
+function resetTimer(){
+  clearInterval(tick);running=false;remaining=total;render();
+  bEl().textContent='Empezar mi media hora';
+  sEl().textContent='Cuando estés lista, empieza';
+}
+render();
+</script>
 </body>
 </html>
