@@ -220,6 +220,18 @@ ul.check li::before{
 
 .divider{height:1px;background:var(--line);margin:20px 0}
 
+.notice{
+  background:#f3ede2;
+  border:1px solid #e2d6c2;
+  border-radius:14px;
+  padding:14px 16px;
+  margin:2px 0 16px;
+  font-size:14px;
+  color:#6b5d47;
+  line-height:1.5;
+}
+.notice strong{color:#5a4d38}
+
 .disclaimer{
   font-size:12.5px;color:var(--ink-faint);text-align:center;
   margin-top:22px;line-height:1.6;padding:0 6px;
@@ -261,6 +273,13 @@ ul.check li::before{
           <p>Las ideas que trabajamos, para tenerlas a mano cuando la cabeza va rápido.</p>
         </span>
       </button>
+      <button class="tile" onclick="go('sensacion')">
+        <span class="glyph g-sage">🔎</span>
+        <span>
+          <h2>Noto algo nuevo en el cuerpo</h2>
+          <p>Una sensación distinta que me asusta. Vamos a mirarla una vez, con calma.</p>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -295,6 +314,77 @@ ul.check li::before{
     <div class="panel">
       <p class="lead">Esto no es un fallo tuyo. Es justo para lo que hicimos esta lista: para que sepas cuándo hay que actuar de verdad. Hazlo con tranquilidad.</p>
       <button class="btn btn-ghost" onclick="go('home')">Inicio</button>
+    </div>
+  </section>
+
+  <!-- ================= NUEVA SENSACIÓN / CRIBADO ================= -->
+  <section id="sensacion" class="screen">
+    <button class="back" onclick="go('home')">← Inicio</button>
+    <div class="panel">
+      <div class="step-tag">Paso 1 · ponerle nombre</div>
+      <h2>Noto algo, y me da miedo</h2>
+      <div class="notice">Un aviso importante, de mí para ti: esto es para mirarlo <strong>una sola vez</strong>. Si vuelves a abrirlo una y otra vez con la misma sensación, deja de ayudarte y se convierte en comprobación, que es justo lo que hemos visto que alimenta el bucle. Si notas que quieres volver a mirarlo, esa es la señal de cerrarlo y dejar pasar la ola.</div>
+      <p>Es normal que una sensación nueva te asuste. No vamos a pelearnos con el miedo. Solo vamos a mirar la sensación una vez, con orden, y decidir con calma.</p>
+      <p>Dime, por dentro: ¿qué noto, y de qué tengo miedo? (por ejemplo: “noto mareo y temo que sea algo del corazón”). Ponerle nombre al miedo ya le quita un poco de fuerza.</p>
+      <button class="btn btn-safe" onclick="go('sensacion2')">Ya le he puesto nombre</button>
+    </div>
+  </section>
+
+  <section id="sensacion2" class="screen">
+    <button class="back" onclick="go('sensacion')">← Volver</button>
+    <div class="panel">
+      <div class="step-tag">Paso 2 · una sola mirada a las señales</div>
+      <h2>¿Se cumple alguna de estas ahora?</h2>
+      <p>Léelas una vez, despacio. Son las señales que acordamos que sí piden atención médica.</p>
+      <div class="notice">Léelas de pasada, sin buscarlas en tu cuerpo. A veces, solo de leer una lista de síntomas, la mente empieza a rastrearlos y acabas <strong>notando</strong> lo que has leído. No hace falta que te explores: si alguna estuviera pasando de verdad, lo sabrías sin ir a buscarla.</div>
+      <ul class="clean">
+        <li>Me falta el aire estando en reposo, o no puedo decir una frase entera</li>
+        <li>Labios, cara o dedos azulados</li>
+        <li>Dolor en el pecho fuerte y opresivo, o que baja por el brazo o la mandíbula</li>
+        <li>Se me tuerce la cara, un brazo se me queda sin fuerza, o me cuesta hablar de repente</li>
+        <li>Me he desmayado o siento que voy a perder el conocimiento de verdad</li>
+        <li>Un dolor tan intenso que no puedo con él, o un sangrado que no para</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn btn-alarm" onclick="go('urgencias')">Sí, se cumple alguna</button>
+        <button class="btn btn-safe" onclick="go('sensacion3')">No, ninguna se cumple</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sensacion3" class="screen">
+    <button class="back" onclick="go('sensacion2')">← Volver</button>
+    <div class="banner calm">
+      <div class="big">De momento, esto se observa</div>
+      <p>No hay ninguna señal de alarma. Eso no borra el miedo, pero sí nos dice qué toca ahora: mirar cómo evoluciona, sin ponerle la lupa.</p>
+    </div>
+
+    <div class="panel">
+      <div class="step-tag">Paso 3 · darle una ventana, no una lupa</div>
+      <h2>Dejar que el tiempo hable</h2>
+      <p>Mi mente irá directa a lo peor (“y si es algo grave”). Ya sabemos que hace eso. En vez de responderle comprobando, le doy una <strong>ventana de tiempo</strong> y observo de lejos, siguiendo con mi vida.</p>
+
+      <h3>Durante esa ventana, no alimento la lupa</h3>
+      <ul class="clean">
+        <li>No me tomo la tensión ni el pulsi una y otra vez</li>
+        <li>No lo busco en internet</li>
+        <li>No pido a nadie que me confirme que estoy bien</li>
+      </ul>
+      <p style="margin-top:6px">Todo eso agranda la sensación. Ya la he mirado una vez, y con eso basta.</p>
+
+      <div class="divider"></div>
+
+      <h3>Vuelvo a mirar cuando pase la ventana</h3>
+      <p>Me doy un plazo razonable (unas horas, o un día o dos si la cosa no me incapacita). Cuando pase, comparo con honestidad:</p>
+      <ul class="clean">
+        <li><strong>Sigue igual o se ha ido</strong> → era una ola. Ya está. No hago nada más.</li>
+        <li><strong>Ha ido claramente a peor</strong>, o se le han sumado varias cosas juntas, o se ha vuelto insoportable → entonces sí, lo consulto con el médico. No por miedo, por criterio.</li>
+      </ul>
+
+      <div class="quote">Que mi mente vaya a lo peor no significa que lo peor esté pasando. Le doy tiempo antes de creerla.</div>
+
+      <button class="btn btn-safe" onclick="go('home')">Le doy su ventana</button>
+      <button class="btn btn-ghost" onclick="go('sensacion2')">Volver a mirar las señales (una vez)</button>
     </div>
   </section>
 
